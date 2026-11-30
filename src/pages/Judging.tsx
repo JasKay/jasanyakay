@@ -32,8 +32,11 @@ const engagements: JudgingEngagement[] = [
     status: "Completed service",
   },
   {
-    organization: "500BBC",
-    title: "Judge",
+    organization: "BBC 500 Words",
+    title: "Creative writing competition judge",
+    description: "Reviewed original stories by children aged 5–11 for the BBC’s UK-wide writing competition, which celebrates imagination, originality and storytelling in 500 words or fewer.",
+    href: "https://www.bbc.co.uk/500wordscompetition/judge/submissions/public-judging/20246",
+    link: "View the BBC judging page",
     status: "Completed service",
   },
   {
