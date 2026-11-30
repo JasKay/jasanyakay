@@ -2,7 +2,17 @@ import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Layout } from "@/components/Layout";
 
-const engagements = [
+type JudgingEngagement = {
+  organization: string;
+  title: string;
+  period?: string;
+  description?: string;
+  href?: string;
+  link?: string;
+  status: "Completed service" | "Upcoming";
+};
+
+const engagements: JudgingEngagement[] = [
   {
     organization: "Business Intelligence Group",
     title: "Awards judge",
@@ -22,6 +32,17 @@ const engagements = [
     status: "Completed service",
   },
   {
+    organization: "500BBC",
+    title: "Judge",
+    status: "Completed service",
+  },
+  {
+    organization: "HBCUvc Lab Fund",
+    title: "Venture evaluator",
+    description: "Evaluated early-stage companies and helped select ventures for funding.",
+    status: "Completed service",
+  },
+  {
     organization: "STEM Racing UK",
     title: "Competition judge",
     period: "Upcoming · February 2027",
@@ -38,26 +59,26 @@ export default function Judging() {
       <p className="eyebrow">Judging / Evaluation & service</p>
       <h1>Thoughtful work.<br /><em>Thoughtful review.</em></h1>
       <div className="judging-intro-bottom">
-        <p>I enjoy helping people develop ideas and take their work further. As a judge and evaluator, I bring a product, data and systems perspective to student enterprise, innovation and research.</p>
+        <p>I enjoy helping people develop ideas and take their work further. As a judge and evaluator, I bring a product, data and systems perspective to student enterprise, startup funding, innovation and research.</p>
         <a href="/extraordinaire/judging" className="text-link">Explore my judging archive <ArrowUpRight size={14} aria-hidden="true" /></a>
       </div>
     </header>
 
     <nav className="speaking-section-nav" aria-label="Judging page sections">
-      <a href="#engagements">Judging engagements <span>03</span></a>
+      <a href="#engagements">Judging engagements <span>{String(engagements.length).padStart(2, "0")}</span></a>
       <a href="#peer-review">Academic peer review</a>
     </nav>
 
     <section id="engagements" aria-labelledby="judging-engagements-heading">
-      <div className="section-title-line"><h2 id="judging-engagements-heading" className="eyebrow">Selected judging engagements</h2><span>2025—2027</span></div>
+      <div className="section-title-line"><h2 id="judging-engagements-heading" className="eyebrow">Selected judging engagements</h2></div>
       <div className="judging-engagements">
         {engagements.map((engagement, index) => <article className="judging-engagement" key={engagement.organization}>
-          <div className="judging-engagement-meta"><span>0{index + 1}</span><span>{engagement.period}</span></div>
+          <div className="judging-engagement-meta"><span>0{index + 1}</span>{engagement.period && <span>{engagement.period}</span>}</div>
           <div>
             <p className="eyebrow">{engagement.organization}</p>
             <h3>{engagement.title}</h3>
-            <p className="judging-description">{engagement.description}</p>
-            <div className="judging-engagement-footer"><span className={engagement.status === "Upcoming" ? "judging-status upcoming" : "judging-status"}>{engagement.status}</span><a href={engagement.href} target="_blank" rel="noopener noreferrer" className="text-link">{engagement.link}<ArrowUpRight size={14} aria-hidden="true" /></a></div>
+            {engagement.description && <p className="judging-description">{engagement.description}</p>}
+            <div className="judging-engagement-footer"><span className={engagement.status === "Upcoming" ? "judging-status upcoming" : "judging-status"}>{engagement.status}</span>{engagement.href && engagement.link && <a href={engagement.href} target="_blank" rel="noopener noreferrer" className="text-link">{engagement.link}<ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
           </div>
         </article>)}
       </div>
