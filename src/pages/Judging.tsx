@@ -39,7 +39,9 @@ const engagements: JudgingEngagement[] = [
   {
     organization: "HBCUvc Lab Fund",
     title: "Venture evaluator",
-    description: "Evaluated early-stage companies and helped select ventures for funding.",
+    description: "The Lab Fund gave venture capital trainees hands-on investing experience and provided funding to Black founders without taking equity. I evaluated early-stage companies and helped select ventures for funding.",
+    href: "https://www.hbcu.vc/about",
+    link: "About HBCUvc’s Lab Fund",
     status: "Completed service",
   },
   {
