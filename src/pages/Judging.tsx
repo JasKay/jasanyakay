@@ -9,7 +9,7 @@ type JudgingEngagement = {
   description?: string;
   href?: string;
   link?: string;
-  status: "Completed service" | "Upcoming";
+  status?: "Completed service" | "Upcoming";
 };
 
 const engagements: JudgingEngagement[] = [
@@ -48,6 +48,13 @@ const engagements: JudgingEngagement[] = [
     status: "Completed service",
   },
   {
+    organization: "Space Center Houston",
+    title: "Conrad Challenge judge",
+    description: "The Conrad Challenge, presented by Equinor, is a global competition in which students develop and pitch solutions to real-world problems through STEM and entrepreneurship.",
+    href: "https://conrad.spacecenter.org/",
+    link: "Explore the Conrad Challenge",
+  },
+  {
     organization: "STEM Racing UK",
     title: "Competition judge",
     period: "Upcoming · February 2027",
@@ -83,7 +90,7 @@ export default function Judging() {
             <p className="eyebrow">{engagement.organization}</p>
             <h3>{engagement.title}</h3>
             {engagement.description && <p className="judging-description">{engagement.description}</p>}
-            <div className="judging-engagement-footer"><span className={engagement.status === "Upcoming" ? "judging-status upcoming" : "judging-status"}>{engagement.status}</span>{engagement.href && engagement.link && <a href={engagement.href} target="_blank" rel="noopener noreferrer" className="text-link">{engagement.link}<ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
+            <div className="judging-engagement-footer">{engagement.status && <span className={engagement.status === "Upcoming" ? "judging-status upcoming" : "judging-status"}>{engagement.status}</span>}{engagement.href && engagement.link && <a href={engagement.href} target="_blank" rel="noopener noreferrer" className="text-link">{engagement.link}<ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
           </div>
         </article>)}
       </div>
