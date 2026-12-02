@@ -78,8 +78,16 @@ export const mentoringEngagements = [
     organization: "Hackathon mentoring",
     detail: "Mentor · 2025",
     description: "Mentoring student builders in a hackathon setting, alongside my wider work supporting students and emerging technologists.",
-    link: speakingLinks.mentoring,
-    linkLabel: "From the mentoring archive",
+    link: "https://www.sprouthacks.ca/",
+    linkLabel: "Visit SproutHacks",
+  },
+  {
+    title: "Data Storytelling for Environmental Action",
+    organization: "trubel&co",
+    detail: "Data mentor · 2025",
+    description: "Mentored participants in a programme that uses geospatial data and digital mapping to tell stories about environmental issues in their communities.",
+    link: "https://www.trubel.co/dsea",
+    linkLabel: "Explore the programme",
   },
   {
     title: "BisonHacks",

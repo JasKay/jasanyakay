@@ -1,4 +1,52 @@
 import { Layout } from "@/components/Layout";
+import { speakingLinks } from "@/data/speaking";
+
+const programmes = [
+  {
+    title: "NSF I-Corps",
+    detail: "Regional I-Corps and I-Corps Next participant · 2023",
+    links: [{ label: "University of Maryland event report", url: speakingLinks.nsf }],
+  },
+  {
+    title: "Honda Campus All-Star Challenge",
+    detail: "Represented Morgan State University · 2016–2019",
+    links: [
+      { label: "HCASC tournament coverage", url: "https://blog.hcasc.com/2018/04/10/daily-buzz-tuesday-april-10/" },
+      { label: "The MSU Spokesman", url: "https://themsuspokesman.com/6929/news/campus-news/morgan-state-in-the-honda-campus-all-star-challenge/" },
+    ],
+  },
+  {
+    title: "University Innovation Fellow",
+    detail: "Morgan State University · 2017",
+    links: [
+      { label: "Morgan State announcement", url: "https://www.morgan.edu/news/four-morgan-state-students-named-as-university-innovation-fellows" },
+      { label: "UIF fellow profile", url: "https://uif.wiki.utwente.nl/index.php?title=Fellow:Oluwakayode_Jasanya" },
+    ],
+  },
+  {
+    title: "Harvard Innovation Labs and AWS NextGen Fellow",
+    detail: "Inaugural NextGen Accelerator cohort with Abbey VC · 2023",
+    links: [
+      { label: "Harvard cohort announcement", url: "https://innovationlabs.harvard.edu/articles/25-black-led-startups-selected-for-inaugural-nextgen-accelerator-program" },
+      { label: "NextGen reflections", url: "https://innovationlabs.harvard.edu/articles/nextgen-2023-reflections" },
+    ],
+  },
+  {
+    title: "HBCUvc Venture Capital Fellow",
+    detail: "Fifth fellowship cohort · 2021",
+    links: [
+      { label: "HBCUvc cohort announcement", url: "https://medium.com/hbcu-to-startup/hbcuvc-welcomes-its-fifth-and-largest-class-of-venture-capital-fellows-5cade19616ff" },
+    ],
+  },
+  {
+    title: "HopStart New Venture Challenge",
+    detail: "General Ventures II winner with Dwell · 2023",
+    links: [
+      { label: "Johns Hopkins competition results", url: "https://hub.jhu.edu/2023/05/16/hopstart-new-venture-challenge/" },
+      { label: "About HopStart", url: "https://engineering.jhu.edu/cle/hopstart/" },
+    ],
+  },
+];
 
 const capabilities = [
   {
@@ -159,6 +207,29 @@ const About = () => {
             </span>
           </li>
         </ul>
+      </section>
+
+      <section className="mb-14" aria-labelledby="programmes-heading">
+        <h2 id="programmes-heading" className="text-xs font-bold tracking-widest uppercase text-muted-foreground mb-6">
+          Fellowships & Competitions
+        </h2>
+        <div className="grid gap-x-12 gap-y-6 sm:grid-cols-2">
+          {programmes.map((programme) => (
+            <div key={programme.title} className="text-sm">
+              <h3 className="font-bold">{programme.title}</h3>
+              <p className="mt-1 text-muted-foreground">{programme.detail}</p>
+              <ul className="mt-2 space-y-1">
+                {programme.links.map((link) => (
+                  <li key={link.url}>
+                    <a className="underline underline-offset-4" href={link.url} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section>
