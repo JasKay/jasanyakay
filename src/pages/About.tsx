@@ -46,6 +46,27 @@ const programmes = [
       { label: "About HopStart", url: "https://engineering.jhu.edu/cle/hopstart/" },
     ],
   },
+  {
+    title: "WeSolv Case Challenge",
+    detail: "Winner, Marketing and Communications Strategy Case Challenge · 2022",
+    links: [
+      { label: "WeSolv winners announcement", url: "https://medium.com/wesolv/meet-the-winners-of-wesolvs-latest-case-challenge-7b3c0f02bfa0" },
+    ],
+  },
+  {
+    title: "KeyBank Case Competition",
+    detail: "Fourth place · 2022",
+    links: [
+      { label: "Fisher College of Business competition coverage", url: "https://fisher.osu.edu/news/a-continuing-commitment-diversity-equity-and-inclusion-programs" },
+    ],
+  },
+  {
+    title: "NBMBAA Scale Up Pitch Challenge",
+    detail: "Finalist, Collegiate Edition · 2022",
+    links: [
+      { label: "Watch the pitch competition", url: "https://www.youtube.com/watch?v=LfoIaKotry4&t=1102s" },
+    ],
+  },
 ];
 
 const capabilities = [
