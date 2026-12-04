@@ -23,8 +23,8 @@ const Work = () => {
     active === "All" ? orderedProjects : orderedProjects.filter((p) => p.category === active);
 
   const axiomVisible = active === "All" || active === "Church Tech";
-  const buzzerVisible = active === "All" || active === "Learning & games";
-  const visibleCount = filtered.length + (axiomVisible ? 1 : 0) + (buzzerVisible ? 1 : 0);
+  const triviaClanVisible = active === "All" || active === "Learning & games";
+  const visibleCount = filtered.length + (axiomVisible ? 1 : 0) + (triviaClanVisible ? 1 : 0);
 
   return (
     <Layout>
@@ -54,7 +54,7 @@ const Work = () => {
       <h2 className="sr-only">Project case studies</h2>
       {axiomVisible && <div className="mb-14"><AxiomFeature /></div>}
       <div className="project-grid">
-{buzzerVisible && <article className="work-card"><a href="https://hcascquiz.vercel.app" target="_blank" rel="noopener noreferrer" className="project-art-link" aria-label="Explore Buzzer"><div className="product-visual visual-bracket" aria-hidden="true"><span className="visual-label">Learn. Play. Compete.</span><div className="bracket-art"><div><span>Quiz practice & competition</span><b>Buzzer</b><span className="visual-arrow">→</span></div></div><span className="visual-footnote">LEARNING / QUIZ COMPETITION</span></div></a><div className="project-meta"><span>02 / Learning & games</span><span>Independent product</span></div><h3><a href="https://hcascquiz.vercel.app" target="_blank" rel="noopener noreferrer">Buzzer</a><span>2026</span></h3><p className="project-headline">A quiz platform bringing structured learning, solo practice, and multiplayer competition together, inspired by the Honda Campus All-Star Challenge.</p><ProjectUsage project="buzzer" /><div className="project-links"><a href="https://hcascquiz.vercel.app" target="_blank" rel="noopener noreferrer" className="text-link">Explore Buzzer ↗</a></div></article>}
+{triviaClanVisible && <article className="work-card"><a href="https://triviaclan.com" target="_blank" rel="noopener noreferrer" className="project-art-link" aria-label="Explore Trivia Clan"><div className="product-visual visual-trivia-clan"><img src="/trivia-clan-logo.webp" alt="" loading="lazy" /></div></a><div className="project-meta"><span>02 / Learning & games</span><span>Independent product</span></div><h3><a href="https://triviaclan.com" target="_blank" rel="noopener noreferrer">Trivia Clan</a><span>2026</span></h3><p className="project-headline">A quiz platform bringing structured learning, solo practice, and multiplayer competition together, inspired by the Honda Campus All-Star Challenge.</p><ProjectUsage project="buzzer" /><div className="project-links"><a href="https://triviaclan.com" target="_blank" rel="noopener noreferrer" className="text-link">Explore Trivia Clan ↗</a></div></article>}
 
         {filtered.map((project) => <WorkCard key={project.slug} project={project.slug === "citiwatch" ? {...project, title: "Citiwatch Cameras"} : project} index={orderedProjects.indexOf(project) + 2} />)}
       </div>
