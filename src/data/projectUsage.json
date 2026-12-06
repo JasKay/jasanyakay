@@ -1,16 +1,16 @@
 {
   "source": "Vercel Web Analytics",
-  "since": "2026-11-05T00:00:00.000Z",
-  "until": "2026-12-05T00:00:00.000Z",
-  "updatedAt": "2026-12-05T08:10:04.556Z",
+  "since": "2026-11-06T00:00:00.000Z",
+  "until": "2026-12-06T00:00:00.000Z",
+  "updatedAt": "2026-12-06T08:08:14.383Z",
   "projects": {
     "axiom": {
-      "visitors": 76,
-      "pageviews": 258
+      "visitors": 54,
+      "pageviews": 199
     },
     "buzzer": {
-      "visitors": 140,
-      "pageviews": 554
+      "visitors": 127,
+      "pageviews": 400
     }
   }
 }
