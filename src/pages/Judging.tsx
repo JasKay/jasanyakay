@@ -55,6 +55,12 @@ const engagements: JudgingEngagement[] = [
     link: "Explore the Conrad Challenge",
   },
   {
+    organization: "International Greenwich Olympiad (IGO)",
+    title: "Judge",
+    period: "Upcoming · May 2027",
+    status: "Upcoming",
+  },
+  {
     organization: "STEM Racing UK",
     title: "Competition judge",
     period: "Upcoming · February 2027",
