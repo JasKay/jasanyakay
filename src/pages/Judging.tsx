@@ -55,18 +55,18 @@ const engagements: JudgingEngagement[] = [
     link: "Explore the Conrad Challenge",
   },
   {
-    organization: "International Greenwich Olympiad (IGO)",
-    title: "Judge",
-    period: "Upcoming · May 2027",
-    status: "Upcoming",
-  },
-  {
     organization: "STEM Racing UK",
     title: "Competition judge",
     period: "Upcoming · February 2027",
     description: "Looking forward to judging student teams as they bring engineering, design and enterprise together through STEM Racing.",
     href: "https://www.stemracing.co.uk/",
     link: "About STEM Racing UK",
+    status: "Upcoming",
+  },
+  {
+    organization: "International Greenwich Olympiad (IGO)",
+    title: "Judge",
+    period: "Upcoming · May 2027",
     status: "Upcoming",
   },
 ];
