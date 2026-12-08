@@ -30,7 +30,25 @@ const Work = () => {
     <Layout>
       <header className="page-intro"><p className="eyebrow">The selected portfolio</p><h1>A body of work.<br /><em>A way of thinking.</em></h1><p>From financial decisions to city services: the problems I chose, the trade-offs I made, and what happened next.</p></header>
 
-      <div className="work-page-sections"><a href="#case-studies">Selected projects <span>06</span></a><a href="#more-builds">More builds <span>{String(buildingProjects.length).padStart(2, "0")}</span></a></div>
+      <div className="work-page-sections"><a href="#partnerships">Partnerships <span>01</span></a><a href="#case-studies">Selected projects <span>06</span></a><a href="#more-builds">More builds <span>{String(buildingProjects.length).padStart(2, "0")}</span></a></div>
+
+      <section id="partnerships" className="mb-16 sm:mb-20" aria-labelledby="partnerships-heading">
+        <div className="section-title-line"><h2 id="partnerships-heading" className="eyebrow">Partnerships &amp; fundraising</h2></div>
+        <article className="border-y border-border py-7 sm:py-9 grid md:grid-cols-[0.7fr_1fr] gap-5 md:gap-12">
+          <div>
+            <p className="eyebrow">TTI · Current role</p>
+            <h3 className="mt-3 text-2xl sm:text-3xl font-semibold tracking-tight">Partnerships &amp; Fundraising Manager</h3>
+          </div>
+          <div>
+            <p className="text-sm sm:text-base leading-7 text-muted-foreground">I lead partnerships for TTI across the Japajantis TV YouTube channel and The Dodo Festival, connecting our digital media and social event with potential partners and supporters.</p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+              <a href="https://www.youtube.com/@japajantistv" target="_blank" rel="noopener noreferrer" className="text-link">Japajantis TV on YouTube ↗</a>
+              <a href="https://fortheloveofdodo.com/" target="_blank" rel="noopener noreferrer" className="text-link">The Dodo Festival ↗</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
       <section id="case-studies" aria-labelledby="case-studies-heading">
       <h2 id="case-studies-heading" className="eyebrow mb-7">Selected projects & case studies</h2>
       <div className="flex flex-wrap gap-2 mb-12">
