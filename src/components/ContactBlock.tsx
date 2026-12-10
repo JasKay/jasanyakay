@@ -67,22 +67,6 @@ export function ContactBlock() {
       </form>}
     </div>}
 
-    <div className="contact-booking" aria-labelledby="contact-booking-heading">
-      <div className="contact-booking-heading">
-        <div><p className="eyebrow">Or choose a time</p><h3 id="contact-booking-heading">Make room for a conversation.</h3></div>
-        <span>30 minutes <i /> Introductory call</span>
-      </div>
-      <div className="contact-calendar-frame">
-        <iframe
-          title="Choose a time to meet with Kay"
-          src="https://calendly.com/jaskay?hide_event_type_details=1&hide_gdpr_banner=1&background_color=101725&text_color=f2f0f4&primary_color=a9c2f3"
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      </div>
-      <p className="contact-booking-note">Times are shown in your local time zone. Select a date and time to book.</p>
-    </div>
-
     <div className="contact-inline-links"><a href={`mailto:${siteLinks.email}`} className="text-link contact-email">{siteLinks.email}<ArrowUpRight size={14} aria-hidden="true" /></a><a href={siteLinks.linkedin} className="text-link" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a><Link to="/resume" className="text-link">Résumé <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
   </section>;
 }
