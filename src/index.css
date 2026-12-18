@@ -553,4 +553,7 @@
 .electoral-art { position:absolute; inset: 15% 10%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; border:1px solid #244b3a55; }
 .electoral-art b { font-family:var(--serif); font-size:clamp(2.4rem,6vw,5rem); font-weight:400; line-height:1; }
 .electoral-art span { font-size:10px; letter-spacing:.12em; text-align:center; }
-@media (max-width: 639px) { .visual-trivia-clan .trivia-clan-bird { display:block; width:48%; height:auto; aspect-ratio:1; min-height:1px; } .visual-trivia-clan .trivia-clan-bird img { display:block; height:auto; max-width:none; } }
+/* Explicit positioning avoids intrinsic grid sizing of an absolutely positioned image on mobile Safari. */
+.visual-trivia-clan { position: relative; display: block; }
+.visual-trivia-clan .trivia-clan-bird { position: absolute; display: block; width: 48%; height: 62.4%; top: 50%; left: 50%; transform: translate(-50%, -50%); overflow: hidden; }
+.visual-trivia-clan .trivia-clan-bird img { position: absolute; display: block; width: 342%; height: auto; max-width: none; left: -17.8%; top: -7.6%; }
