@@ -557,3 +557,6 @@
 .visual-trivia-clan { position: relative; display: block; }
 .visual-trivia-clan .trivia-clan-bird { position: absolute; display: block; width: 48%; height: 62.4%; top: 50%; left: 50%; transform: translate(-50%, -50%); overflow: hidden; }
 .visual-trivia-clan .trivia-clan-bird img { position: absolute; display: block; width: 342%; height: auto; max-width: none; left: -17.8%; top: -7.6%; }
+
+.visual-trivia-clan { display:flex; align-items:center; justify-content:center; }
+.visual-trivia-clan .trivia-bird-image { display:block; position:static; width:48%; height:auto; max-width:260px; flex:none; }
