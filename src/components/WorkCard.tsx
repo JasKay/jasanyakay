@@ -6,6 +6,15 @@ import { ProductVisual } from "./ProductVisual";
 
 export const WorkCard = ({ project, index }: { project: Project; index: number }) => {
   const productUrl = project.externalLink ?? buildingProjects.find(build => build.name === project.title)?.url;
+  if (project.slug === "electoral" && productUrl) return (
+    <article className="work-card">
+      <a href={productUrl} target="_blank" rel="noopener noreferrer" className="project-art-link" aria-label="Explore Electoral"><ProductVisual slug={project.slug} /><span className="project-open" aria-hidden="true"><ArrowUpRight size={21} /></span></a>
+      <div className="project-meta"><span>{String(index + 1).padStart(2, "0")} / {project.category}</span><span>{project.status ?? project.timeline}</span></div>
+      <h3><a href={productUrl} target="_blank" rel="noopener noreferrer">{project.title}</a><span>{project.timeline}</span></h3>
+      <p className="project-headline">{project.headline ?? project.subtitle}</p>
+      <div className="project-links"><a href={productUrl} target="_blank" rel="noopener noreferrer" className="text-link">Explore Electoral <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+    </article>
+  );
   return (
   <article className="work-card">
     <Link to={`/project/${project.slug}`} className="project-art-link" aria-label={`Explore ${project.title} case study`}><ProductVisual slug={project.slug} /><span className="project-open" aria-hidden="true"><ArrowUpRight size={21} /></span></Link>
