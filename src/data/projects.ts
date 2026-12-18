@@ -47,6 +47,39 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+  "slug": "electoral",
+  "title": "Electoral",
+  "subtitle": "An independent Nigerian election data and intelligence platform.",
+  "year": "2026",
+  "role": "Founder / Product Lead",
+  "scope": "Civic Technology, Data Product, Product Strategy",
+  "timeline": "2026",
+  "category": "Civic Tech",
+  "status": "Independent product",
+  "overview": "Electoral brings Nigerian election information into an independent digital platform designed to make electoral data easier to explore and understand.",
+  "problem": "Election information can be fragmented across official publications and other sources, making it difficult to navigate.",
+  "context": "Built in preparation for Nigeria’s 2027 elections, with an emphasis on accessible, nonpartisan election information.",
+  "approach": [
+    "Organize election information around clear, accessible user journeys.",
+    "Prioritize official sources and distinguish evidence from interpretation."
+  ],
+  "productThinking": [
+    "Make source transparency and data quality central to the experience."
+  ],
+  "execution": [
+    "Built and deployed an independent election platform."
+  ],
+  "outcome": [
+    "Released a public platform for exploring Nigerian election information."
+  ],
+  "learnings": [
+    "Trust and clarity are essential design considerations for civic data products."
+  ],
+  "headline": "An independent platform making Nigerian election data and intelligence easier to explore and understand.",
+  "independent": true,
+  "externalLink": "https://electoral-chi.vercel.app"
+},
+  {
     slug: "bracket",
     title: "Bracket",
     subtitle:
@@ -600,6 +633,7 @@ export const projects: Project[] = [
 ========================================================= */
 
 export const selectedSlugs = [
+  "electoral",
   "bracket",
   "ede",
   "gradezy",

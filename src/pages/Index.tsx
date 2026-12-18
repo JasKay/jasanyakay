@@ -14,7 +14,7 @@ const perspectives = [
 ];
 
 export default function Index() {
-  const visibleProjects = selectedWork.filter(project => project.slug !== "bracket").slice(0, 1);
+  const visibleProjects = selectedWork.filter(project => project.slug === "electoral");
 
   return <Layout>
     <section className="premium-hero" aria-labelledby="intro-title">

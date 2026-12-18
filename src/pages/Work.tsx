@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
 import { AxiomFeature } from "@/components/AxiomFeature";
 import { WorkCard } from "@/components/WorkCard";
 
-const orderedProjects = ["ede", "gradezy", "bracket", "citiwatch"].map(slug => projects.find(project => project.slug === slug)!).filter(Boolean);
+const orderedProjects = ["electoral", "ede", "gradezy", "bracket", "citiwatch"].map(slug => projects.find(project => project.slug === slug)!).filter(Boolean);
 
 const categories = [
   "All",
@@ -30,7 +30,7 @@ const Work = () => {
     <Layout>
       <header className="page-intro"><p className="eyebrow">The selected portfolio</p><h1>A body of work.<br /><em>A way of thinking.</em></h1><p>From financial decisions to city services: the problems I chose, the trade-offs I made, and what happened next.</p></header>
 
-      <div className="work-page-sections"><a href="#partnerships">Partnerships <span>01</span></a><a href="#case-studies">Selected projects <span>06</span></a><a href="#more-builds">More builds <span>{String(buildingProjects.length).padStart(2, "0")}</span></a></div>
+      <div className="work-page-sections"><a href="#partnerships">Partnerships <span>01</span></a><a href="#case-studies">Selected projects <span>07</span></a><a href="#more-builds">More builds <span>{String(buildingProjects.length).padStart(2, "0")}</span></a></div>
 
       <section id="partnerships" className="mb-16 sm:mb-20" aria-labelledby="partnerships-heading">
         <div className="section-title-line"><h2 id="partnerships-heading" className="eyebrow">Partnerships &amp; fundraising</h2></div>
