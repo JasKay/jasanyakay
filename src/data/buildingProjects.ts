@@ -63,6 +63,18 @@ export const buildingGroups: { title: string; projects: BuildingProject[] }[] = 
     ],
   },
   {
+    title: "Games",
+    projects: [
+      {
+        name: "Echoes",
+        description: "A playable journey through Nigerian history. Explore Nok, Igbo-Ukwu, and Ife, examine artefacts, and collect clues in a field journal.",
+        status: "PROTOTYPE",
+        url: "https://echoes-igbo-ukwu.retroosprey1.chatgpt.site",
+        icon: "E",
+      },
+    ],
+  },
+  {
     title: "In Progress",
     projects: [
       {
