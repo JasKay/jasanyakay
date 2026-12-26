@@ -8,6 +8,7 @@ const navLinks = [
   { to: "/about", label: "About" },
   { to: "/resume", label: "Résumé" },
   { to: "/speaking", label: "Speaking" },
+  { to: "/photography", label: "Photography" },
 ];
 
 export const Header = () => {
@@ -20,7 +21,7 @@ export const Header = () => {
   return <header className="site-header w-full">
     <div className="max-w-[1280px] mx-auto px-6 py-7 flex items-center justify-between">
       <Link to="/" className="site-wordmark" aria-label="Kay Jasanya, home"><span>Kay Jasanya<span className="wordmark-period">.</span></span></Link>
-      <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
+      <nav aria-label="Main navigation" className="hidden md:flex items-center gap-4 lg:gap-7">
         {navLinks.map(link=><Link key={link.to} to={link.to} aria-current={isActive(link.to) ? "page" : undefined} className={`text-sm transition-colors ${isActive(link.to) ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>{link.label}</Link>)}
         <a href="#contact" className="header-contact">Let’s talk <span aria-hidden="true">↗</span></a>
         <button onClick={toggleTheme} className="theme-button text-muted-foreground hover:text-foreground transition-colors" title={`Theme: ${theme}`} aria-label="Toggle theme"><ThemeIcon className="w-4 h-4" /></button>

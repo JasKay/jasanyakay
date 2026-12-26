@@ -18,6 +18,7 @@ import NotFound from "./pages/NotFound";
 import Tutoring from "./pages/Tutoring";
 import Resume from "./pages/Resume";
 import Speaking from "./pages/Speaking";
+import Photography from "./pages/Photography";
 import Judging from "./pages/Judging";
 import Research from "./pages/Research";
 const Extraordinaire = lazy(() => import("./pages/Extraordinaire"));
@@ -46,6 +47,7 @@ export const AppContent = () => (
           <Route path="/tutoring" element={<Tutoring />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/speaking" element={<Speaking />} />
+          <Route path="/photography" element={<Photography />} />
           <Route path="/judging" element={<Judging />} />
           <Route path="/research" element={<Research />} />
           <Route path="/building" element={<Navigate to="/work#more-builds" replace />} />

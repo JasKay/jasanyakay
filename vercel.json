@@ -85,6 +85,10 @@
       "destination": "/speaking/index.html"
     },
     {
+      "source": "/photography",
+      "destination": "/photography/index.html"
+    },
+    {
       "source": "/research",
       "destination": "/research/index.html"
     },

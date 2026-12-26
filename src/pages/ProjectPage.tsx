@@ -13,7 +13,8 @@ export default function ProjectPage() {
   if (!project || !story) return <Layout><h1 className="text-4xl mb-5">Case study not found.</h1><Link to="/work" className="text-link">← Back to work</Link></Layout>;
   const url = project.externalLink ?? buildingProjects.find(item=>item.name===project.title)?.url;
   const minutes = Math.max(1, Math.ceil(JSON.stringify(story).split(/\s+/).length / 220));
-  const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const caseStudies = projects.filter(item => Boolean(caseNarratives[item.slug]));
+  const next = caseStudies[(caseStudies.indexOf(project) + 1) % caseStudies.length];
 
   return <Layout><article className="case-story">
     <Link to="/work#case-studies" className="text-link mb-9">← Selected work</Link>
