@@ -12,6 +12,11 @@
   ],
   "redirects": [
     {
+      "source": "/photography",
+      "destination": "/creative",
+      "permanent": true
+    },
+    {
       "source": "/portfolio",
       "destination": "/work",
       "permanent": true
@@ -85,8 +90,8 @@
       "destination": "/speaking/index.html"
     },
     {
-      "source": "/photography",
-      "destination": "/photography/index.html"
+      "source": "/creative",
+      "destination": "/creative/index.html"
     },
     {
       "source": "/research",

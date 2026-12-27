@@ -9,7 +9,7 @@ export const pageMetadata: Record<string, { title: string; description: string }
   "/about": { title: "About Kay Jasanya | Product, Data & Applied AI", description: "Meet Kay Jasanya, a London-based Senior Product Manager with experience across enterprise technology, financial services, civic systems, and startups." },
   "/resume": { title: "Resume & Product Experience | Kay Jasanya", description: "Explore Kay Jasanya's product management experience, technical capabilities, education, and work across data products, enterprise systems, and applied AI." },
   "/speaking": { title: "Speaking & Mentoring | Kay Jasanya", description: "Explore Kay Jasanya's talks, workshops, hosting, and mentoring in learning, careers, and entrepreneurship. Get in touch about a speaking engagement." },
-  "/photography": { title: "Event Photography, Videography & Editing | Kay Jasanya", description: "Explore Kay Jasanya’s growing photography and film practice in London, covering conferences, founder gatherings, community events, and photo and video editing." },
+  "/creative": { title: "Creative | Photography, Videography & Editing | Kay Jasanya", description: "Explore Kay Jasanya’s growing photography and film practice in London, covering conferences, founder gatherings, community events, and photo and video editing." },
   "/judging": { title: "Judging & Peer Review | Kay Jasanya", description: "Explore Kay Jasanya's judging, student enterprise evaluation, STEM competition service, and academic peer review." },
   "/research": { title: "Research & Publications | Kay Jasanya", description: "Read Kay Jasanya's research on sustainability, financial security, and civic systems, alongside publications, working papers, and academic peer review." },
   "/thoughts": { title: "Product Essays & Thinking in Public | Kay Jasanya", description: "Essays and research by Kay Jasanya on product strategy, data products, civic systems, fintech, and applied AI." },
@@ -25,7 +25,7 @@ for (const project of projects) {
   };
 }
 export const routeAliases: Record<string, string> = {
-  "/portfolio": "/work", "/experience": "/resume", "/thinking": "/thoughts",
+  "/portfolio": "/work", "/experience": "/resume", "/thinking": "/thoughts", "/photography": "/creative",
   "/building": "/work#more-builds", "/case-studies": "/work#case-studies", "/contact": "/#contact",
 };
 export function getSeo(pathname: string) {

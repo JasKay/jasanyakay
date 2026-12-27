@@ -17,7 +17,7 @@ export default function Photography() {
       <div className="photo-page">
         <header className="photo-intro">
           <div className="photo-intro-copy">
-            <div className="photo-kicker"><p className="eyebrow">Photography &amp; film</p><span>London, UK</span></div>
+            <div className="photo-kicker"><p className="eyebrow">Creative · Photography &amp; film</p><span>London, UK</span></div>
             <h1>Capture the moment.<br /><em>Keep the story.</em></h1>
             <p>I’m Kay. I’m building a creative practice around documenting people, ideas and experiences. From conferences and founder gatherings to community events, I want to capture what makes a room worth remembering.</p>
             <div className="photo-actions">

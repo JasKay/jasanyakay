@@ -47,7 +47,8 @@ export const AppContent = () => (
           <Route path="/tutoring" element={<Tutoring />} />
           <Route path="/resume" element={<Resume />} />
           <Route path="/speaking" element={<Speaking />} />
-          <Route path="/photography" element={<Photography />} />
+          <Route path="/creative" element={<Photography />} />
+          <Route path="/photography" element={<Navigate to="/creative" replace />} />
           <Route path="/judging" element={<Judging />} />
           <Route path="/research" element={<Research />} />
           <Route path="/building" element={<Navigate to="/work#more-builds" replace />} />
