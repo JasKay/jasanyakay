@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowDown, Camera, Film, ChevronLeft, ChevronRight, Image
 import { Layout } from "@/components/Layout";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { siteLinks } from "@/data/projects";
-import { creativeCollections, type CreativeCollection } from "@/data/creative";
+import { creativeCollections, creativeCategories, type CreativeCategory, type CreativeCollection } from "@/data/creative";
 import "./photography.css";
 
 const enquiry = `mailto:${siteLinks.email}?subject=${encodeURIComponent("Photography and film enquiry")}&body=${encodeURIComponent("Hi Kay,\n\nEvent or project:\nDate and location:\nPhotography, video or editing:\nWhat we would like to capture:\n\nThanks,\n")}`;
@@ -58,16 +58,17 @@ function CollectionCard({ collection }: { collection: CreativeCollection }) {
 }
 
 export default function Photography() {
-  const [filter, setFilter] = useState<"all" | "photo" | "film">("all");
-  const visible = creativeCollections.filter(collection => filter === "all" || (filter === "photo" ? collection.photos.length > 0 : (collection.films?.length ?? 0) > 0));
+  const [filter, setFilter] = useState<"all" | CreativeCategory>("all");
+  const visible = creativeCollections.filter(collection => (filter === "all" || collection.category === filter) && (collection.photos.length > 0 || (collection.films?.length ?? 0) > 0));
+  const selectedCategory = creativeCategories.find(category => category.id === filter);
   return (
     <Layout>
       <div className="photo-page">
         <header className="photo-intro creative-original-intro">
           <div className="photo-intro-copy">
             <div className="photo-kicker"><p className="eyebrow">Photography &amp; film</p><span>London, UK</span></div>
-            <h1>Through <em>my lens.</em></h1>
-            <p>Photographs and films I capture at events, conferences and gatherings. A collection of people, places and moments, seen from behind the camera.</p>
+            <h1>Events through<br /><em>my lens.</em></h1>
+            <p>Event and conference photography &amp; film in London. I capture the people, conversations and moments that make an event memorable, from founder gatherings to celebrations and portraits.</p>
             <div className="photo-actions">
               <a href="#collections" className="primary-link">Explore the collections <ArrowDown size={15} aria-hidden="true" /></a>
               <a href={enquiry} className="text-link">Discuss your event <ArrowUpRight size={14} aria-hidden="true" /></a>
@@ -76,13 +77,22 @@ export default function Photography() {
         </header>
         <section id="collections" className="creative-collections" aria-labelledby="collections-heading">
           <div className="section-title-line"><h2 id="collections-heading" className="eyebrow">Selected work</h2><span>Photography · Film</span></div>
-          {creativeCollections.length > 0 ? <>
-            <div className="creative-filter" aria-label="Filter collections">{([["all","All work"],["photo","Photography"],["film","Films"]] as const).map(([key,label]) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}</div>
-            {visible.length > 0 ? <div className="creative-card-grid">{visible.map(collection => <CollectionCard key={collection.id} collection={collection} />)}</div> : <p className="creative-empty-copy">No published collections in this category yet.</p>}
-          </> : <div className="creative-empty-archive">
-            <div><p className="eyebrow">The collection</p><h2>In the making.</h2><p>New photographs and event films will be published here as collections are ready.</p></div>
-            <div className="creative-empty-formats"><span><Camera size={24} strokeWidth={1.2} aria-hidden="true" /> Photography</span><span><Film size={24} strokeWidth={1.2} aria-hidden="true" /> Films</span></div>
-          </div>}
+          <div className="creative-category-grid" role="group" aria-label="Browse by category">
+            {creativeCategories.map((category, index) => (
+              <button type="button" key={category.id} className="creative-category-button" aria-pressed={filter === category.id} onClick={() => setFilter(category.id)}>
+                <span className="creative-category-number">{String(index + 1).padStart(2, "0")} <ArrowUpRight size={15} aria-hidden="true" /></span>
+                <span className="creative-category-title">{category.label}</span>
+                <span className="creative-category-description">{category.description}</span>
+              </button>
+            ))}
+          </div>
+          <div className="creative-collection-heading"><h3>{selectedCategory?.label ?? "All collections"}</h3><button type="button" className="creative-all-button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>View all</button></div>
+          <div className="creative-results" aria-live="polite">
+            {visible.length > 0 ? <div className="creative-card-grid">{visible.map(collection => <CollectionCard key={collection.id} collection={collection} />)}</div> : <div className="creative-empty-archive">
+              <div><p className="eyebrow">The collection</p><h2>In the making.</h2><p>{selectedCategory ? "Photographs and films in this category will appear here as new work is published." : "New photographs and event films will be published here as collections are ready."}</p></div>
+              <div className="creative-empty-formats"><span><Camera size={24} strokeWidth={1.2} aria-hidden="true" /> Photography</span><span><Film size={24} strokeWidth={1.2} aria-hidden="true" /> Films</span></div>
+            </div>}
+          </div>
         </section>
         <aside className="creative-enquiry">
           <div><p className="eyebrow">Event photography &amp; films</p><h2>Let’s capture<br /><em>your next event.</em></h2><p>Open to photography, short event films and editing collaborations in London.</p></div>
