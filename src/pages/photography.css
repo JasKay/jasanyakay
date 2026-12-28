@@ -99,21 +99,19 @@
 .creative-lightbox-image > video { width:100%; height:min(52vh,540px); object-fit:contain; }
 @media(max-width:767px) { .creative-empty-archive { flex-direction:column; align-items:flex-start; gap:1.75rem; } .creative-original-intro h1 { font-size:clamp(3.2rem,10vw,5rem); } }
 
-/* Subject-led collections, not file-format categories. */
-.creative-category-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1px solid hsl(var(--border)); border-bottom:1px solid hsl(var(--border)); }
-.creative-category-button { text-align:left; min-width:0; padding:1.35rem 1rem 1.6rem; border-right:1px solid hsl(var(--border)); display:flex; flex-direction:column; gap:.8rem; transition:background .2s; }
-.creative-category-button:first-child { padding-left:1rem; }
-.creative-category-button:last-child { border-right:0; }
-.creative-category-button:hover, .creative-category-button[aria-pressed="true"] { background:hsl(var(--secondary)); }
-.creative-category-button[aria-pressed="true"] { box-shadow:inset 0 -2px hsl(var(--primary)); }
-.creative-category-button:focus-visible, .creative-all-button:focus-visible { outline:2px solid hsl(var(--primary)); outline-offset:2px; }
-.creative-category-number { display:flex; justify-content:space-between; align-items:center; font-size:11px; color:hsl(var(--primary)); }
-.creative-category-title { font-family:var(--serif); font-size:clamp(1.25rem,2vw,1.85rem); line-height:1.12; font-weight:400; }
-.creative-category-description { font-size:11px; line-height:1.7; color:hsl(var(--muted-foreground)); }
-.creative-collection-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:2rem 0 1rem; }
-.creative-collection-heading h3 { font-family:var(--serif); font-size:clamp(1.65rem,3vw,2.4rem); font-weight:400; }
-.creative-all-button { font-size:12px; padding:.35rem 0; border-bottom:1px solid hsl(var(--border)); }
-.creative-all-button[aria-pressed="true"] { color:hsl(var(--primary)); }
-.creative-original-intro h1 { font-size:clamp(3.7rem,7vw,6.5rem); }
-@media(max-width:900px) { .creative-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .creative-category-button { border-bottom:1px solid hsl(var(--border)); } .creative-category-button:nth-child(2n) { border-right:0; } .creative-category-button:last-child { grid-column:1/-1; border-bottom:0; } }
-@media(max-width:420px) { .creative-category-grid { grid-template-columns:1fr; } .creative-category-button { border-right:0; gap:.45rem; padding:1rem; } .creative-category-button:last-child { grid-column:auto; } .creative-original-intro h1 { font-size:clamp(3.15rem,11vw,4.5rem); } }
+/* Private client delivery: no images, credentials or fake galleries are published here. */
+.creative-original-intro h1 { font-size:clamp(3.2rem,7vw,6.5rem); }
+.creative-results { margin-top:1.4rem; }
+.creative-client-galleries { margin-bottom:clamp(3rem,7vw,5.5rem); scroll-margin-top:5rem; }
+.creative-client-galleries .section-title-line > span { display:flex; align-items:center; gap:.5rem; }
+.creative-client-intro { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.5rem 3rem; padding:clamp(1.6rem,4vw,3rem) 0; border-bottom:1px solid hsl(var(--border)); }
+.creative-client-intro h3 { font-family:var(--serif); font-size:clamp(2rem,4vw,3.5rem); line-height:1.08; font-weight:400; letter-spacing:-.02em; }
+.creative-client-intro h3 em { color:hsl(var(--primary)); }
+.creative-client-intro p { margin-top:1rem; max-width:36rem; font-size:13px; line-height:1.85; color:hsl(var(--muted-foreground)); }
+.creative-client-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.5rem; }
+.creative-client-list > a { min-width:0; display:flex; align-items:center; gap:1rem; border:1px solid hsl(var(--border)); padding:1.3rem; }
+.creative-client-list > a:hover { background:hsl(var(--secondary)); }
+.creative-client-list h4 { font-family:var(--serif); font-weight:400; font-size:1.4rem; }
+.creative-client-list span { font-size:11px; color:hsl(var(--muted-foreground)); }
+.creative-client-list > a > svg:last-child { margin-left:auto; flex-shrink:0; }
+@media(max-width:600px) { .creative-original-intro h1 { font-size:clamp(2.7rem,9vw,4rem); } .creative-client-list { grid-template-columns:1fr; } }

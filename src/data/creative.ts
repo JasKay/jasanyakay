@@ -1,14 +1,7 @@
-// Add only Kay's own cleared photographs and films.
-// Each collection displays up to six photographs and any selected films;
-// album links point to a public Lightroom album (or another approved gallery).
-export const creativeCategories = [
-  { id: "conferences", label: "Conferences & Corporate", description: "Speakers, networking, business events and conference highlights." },
-  { id: "celebrations", label: "Parties & Celebrations", description: "Birthdays, weddings and social gatherings." },
-  { id: "portraits", label: "Portraits", description: "Professional headshots and personal portraits." },
-  { id: "community", label: "Community & Culture", description: "Church events, festivals and cultural gatherings." },
-  { id: "street", label: "Street & Lifestyle", description: "Everyday life, city photography and creative shoots." },
-] as const;
-export type CreativeCategory = typeof creativeCategories[number]["id"];
+// Publish only Kay's own images and films cleared for public display.
+// Each public collection displays up to ten selected photographs and any approved films.
+// Private photographs must stay on the authenticated gallery provider, never in this repo.
+export type CreativeCategory = "conferences" | "celebrations" | "portraits" | "community" | "street";
 export type CreativePhoto = { src: string; alt: string; caption: string };
 export type CreativeFilm = { src: string; poster?: string; caption: string; captionsSrc?: string };
 export type CreativeCollection = {
@@ -24,3 +17,8 @@ export type CreativeCollection = {
   album?: { url: string; label: string };
 };
 export const creativeCollections: CreativeCollection[] = [];
+
+// Public-safe names and links to actual password-protected galleries only.
+// Do not store access passwords, download PINs or any private files here.
+export type ClientGallery = { id: string; title: string; date: string; url: string };
+export const clientGalleries: ClientGallery[] = [];
