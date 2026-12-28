@@ -10,6 +10,16 @@ const enquiry = `mailto:${siteLinks.email}?subject=${encodeURIComponent("Corpora
 
 const galleryEnquiry = `mailto:${siteLinks.email}?subject=${encodeURIComponent("Private client gallery access")}&body=${encodeURIComponent("Hi Kay,\n\nCould you help me access the gallery for the following event?\nEvent name:\nEvent date:\n\nThanks,\n")}`;
 
+const corporateServices = [
+  ["Conferences", "Keynotes, panel discussions and the audience experience."],
+  ["Awards evenings", "Ceremony highlights, winners and celebrations."],
+  ["Networking events", "Candid conversations, introductions and professional connections."],
+  ["Exhibitions & trade shows", "Exhibition stands, demonstrations and the energy of the floor."],
+  ["Product launches", "Launch moments, branding, speakers and guest reactions."],
+  ["Corporate hospitality", "Receptions, dinners, venues and memorable guest experiences."],
+  ["PR events", "Press calls, openings and brand activations."],
+] as const;
+
 function CollectionCard({ collection }: { collection: CreativeCollection }) {
   const photos = collection.photos.slice(0, 10);
   const films = collection.films ?? [];
@@ -76,6 +86,10 @@ export default function Photography() {
             </div>
           </div>
         </header>
+        <section className="creative-specialisms" aria-labelledby="corporate-specialisms-heading">
+          <div className="section-title-line"><h2 id="corporate-specialisms-heading" className="eyebrow">What I cover</h2><span>Conferences &amp; corporate</span></div>
+          <div className="creative-specialism-grid">{corporateServices.map(([title, description], index) => <article key={title}><span className="creative-specialism-number">{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
+        </section>
         <section id="collections" className="creative-collections" aria-labelledby="collections-heading">
           <div className="section-title-line"><h2 id="collections-heading" className="eyebrow">Selected work</h2><span>Photography · Film</span></div>
           <div className="creative-results" aria-live="polite">
