@@ -8,7 +8,7 @@ const navLinks = [
   { to: "/work", label: "Work" },
   { to: "/about", label: "About", children: [{ to: "/resume", label: "Résumé" }] },
   { to: "/speaking", label: "Speaking" },
-  { to: "/creative", label: "Creative" },
+  { to: "/creative", label: "Photography & Film" },
 ];
 
 export const Header = () => {
